@@ -1,6 +1,6 @@
 package com.codesphere.profile_service.utilities;
 
-import com.codesphere.user_service.exception.CareSphereException;
+import com.codesphere.profile_service.exception.CareSphereException;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,0 +1,29 @@
+package com.codesphere.profile_service.apis;
+
+import com.codesphere.profile_service.dtos.DoctorDTO;
+import com.codesphere.profile_service.exception.CareSphereException;
+import com.codesphere.profile_service.service.DoctorService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@CrossOrigin
+@RequestMapping("profile/doctor")
+@Validated
+public class DoctorAPI {
+    @Autowired
+    private DoctorService doctorService;
+
+    @PostMapping("/add")
+    public ResponseEntity<Long> addDoctor(@RequestBody DoctorDTO doctorDTO) throws CareSphereException {
+        return new ResponseEntity<>(doctorService.addDoctor(doctorDTO), HttpStatus.CREATED);
+    }
+
+    @GetMapping("/get/{id}")
+    public ResponseEntity<DoctorDTO> getDoctorById(@PathVariable Long id) throws CareSphereException {
+        return new ResponseEntity<>(doctorService.getDoctorById(id), HttpStatus.OK);
+    }
+}
